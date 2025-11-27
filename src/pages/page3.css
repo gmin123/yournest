@@ -1,0 +1,227 @@
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../images/Montserrat-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+
+/* -------------------------------
+   루트 구조
+-------------------------------- */
+.hero-root {
+  width: 100%;
+
+  aspect-ratio: 1920 / 1080;
+   height: calc(100vh - 90px) !important;  
+  max-height: 980px !important;
+  font-family: 'Inter', 'Pretendard', 'Noto Sans KR', sans-serif;
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* -------------------------------
+   상단 섹션
+-------------------------------- */
+.hero-top {
+  position: relative;
+  width: 100%;
+  flex: 0 0 60%;
+  max-height: 576px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  color: #fff;
+}
+
+.hero-bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+/* ======================================
+   ⭐ 줄바꿈 문제 100% 해결된 핵심 부분
+====================================== */
+.hero-top-content {
+  position: absolute;
+  z-index: 2;
+ top: 0px;
+  width: 100vw;
+  max-width: 800px; /* ← 여기서 줄바꿈 기준 잡힘 */
+  display: block; /* flex 영향 제거 */
+  white-space: normal !important; /* 줄바꿈 강제 */
+
+  text-align: left;
+
+  padding: 40px 40px 0 40px; /* % 금지 — px로 변경 */
+}
+
+.hero-title {
+  font-size: 5vw !important;
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #fff;
+
+  word-break: break-word;
+  overflow-wrap: break-word;
+
+  margin-bottom: 40px;
+}
+
+
+/* -------------------------------
+   중간 섹션 (상단 애니메이션)
+-------------------------------- */
+.hero-angle-section {
+  width: 100%;
+  height: 192px;
+  background-color: #40A39A;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: solid 1px #B3ABA2;
+  overflow: hidden;
+  transition: all 0.6s ease-in-out;
+}
+
+.hero-left-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+
+/* 흰색 메인 영역 */
+.hero-main-txt {
+  flex: 0 0 80%;
+  background-color: #fff;
+  font-size: 3vw;
+  font-weight: 400;
+  color: #272726;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+
+  clip-path: polygon(0% 0%, 97% 0%, 100% 50%, 97% 100%, 0% 100%);
+  transition: all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* hover 시 확장 */
+.hero-main-txt.expanded {
+  flex: 0 0 95%;
+  clip-path: polygon(0% 0%, 99% 0%, 100% 50%, 99% 100%, 0% 100%);
+}
+
+/* 아이콘 영역 */
+.hero-left-icon {
+  flex: 0 0 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.6s ease-in-out;
+}
+
+.hero-left-icon-inner {
+  width: 80%;
+  height: 80px;
+  background-image: url("../images/page3care.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* -------------------------------
+   하단 섹션
+-------------------------------- */
+.hero-angle-section.bottom {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.hero-btm-left {
+  flex: 3.3;
+  height: 100%;
+  margin-right: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hero-btm-icon-inner {
+  width: 90%;
+  height: 90%;
+  background-image: url("../images/page3brain.png");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: contain;
+}
+
+.hero-btm-main {
+  flex: 6;
+  font-size: 3vw;
+  color: #272726;
+  background: #fff;
+  height: 100%;
+  padding-left: 30px;
+  font-weight: 400;
+
+  display: flex;
+  align-items: center;
+
+  clip-path: polygon(5% 0%, 100% 0%, 100% 100%, 5% 100%, 0% 50%);
+  transition: all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* hover 시 확장 */
+.hero-btm-main.expanded {
+  flex: 9;
+  clip-path: polygon(3% 0%, 100% 0%, 100% 100%, 3% 100%, 0% 50%);
+}
+
+/* -------------------------------
+   반응형
+-------------------------------- */
+@media (max-width: 900px) {
+
+  .hero-title {
+    font-size: 2.3rem;
+  }
+
+  .hero-top-content {
+    max-width: 90%;
+    padding: 30px;
+  }
+
+  .hero-desc {
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .hero-main-txt,
+  .hero-btm-main {
+    font-size: 6vw;
+  }
+}

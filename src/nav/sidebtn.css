@@ -1,0 +1,96 @@
+/* =============================
+   전체 컨테이너
+============================= */
+.side-nav {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 60px;
+  height: calc(100vh - 60px);
+  background-color: #eae7e2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-right: 1px solid #d1ccc5;
+  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.05);
+  z-index: 9999; 
+  overflow: visible;
+}
+
+/* =============================
+   버튼 기본 상태
+============================= */
+.nav-item {
+  position: relative;
+  width: 100%;
+  flex: 100;
+  background: #f9f8f6;
+  border-top: 1px solid #dcd7d0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 9999; 
+  overflow: visible;
+border-right: 1px solid #B3ABA2;
+  transition: background 0.3s ease;
+}
+
+.nav-item:hover {
+  background: #f3f2ef;
+}
+
+/* =============================
+   텍스트 스타일
+============================= */
+.label {
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  font-size: 0.9rem;
+  color: #6b6b6b;
+  font-weight: 500;
+  z-index: 3; /* ✅ 항상 오각형 위로 */
+  letter-spacing: 1px;
+  user-select: none;
+  transition: color 0.3s ease;
+}
+
+/* =============================
+   오각형 레이어 (비활성화 시 숨김)
+============================= */
+.shape-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+ 
+  z-index: 2;
+  pointer-events: none;
+}
+.active-shape {
+  position: absolute;
+  top: 50%;
+  left: 0%; /* ✅ 약간 안쪽으로 들여서 오각형 삐져나옴 해결 */
+  transform: translate(-100%, -50%);
+  z-index: 10001;
+  width: 10%; /* ✅ 비율 미세 조정 */
+  height: 100%;
+  background: #3f7c79;
+  clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%);
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.12);
+}
+
+/* 활성화 상태 */
+.nav-item.active .active-shape {
+  transform: translate(0, -50%);
+  width: 135%; 
+}
+
+/* 활성화 시 텍스트 */
+.nav-item.active .label {
+  color: #fff;
+  font-weight: 600;
+}

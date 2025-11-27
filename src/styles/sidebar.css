@@ -1,0 +1,56 @@
+.sidebar-nav {
+  width: 60px;
+  min-height: 100vh;
+
+  position: fixed;
+  display: flex; flex-direction: column; align-items: center; padding: 0; gap: 0;
+}
+.sidebar-btn {
+  position: relative;
+  width: 60px;
+  height: 170px;
+  box-sizing: border-box;
+  background: #f7f6f3;
+  border-bottom: 2px solid #d2cdc6;
+  display: flex; align-items: flex-start; justify-content: flex-start;
+  cursor: pointer;
+  overflow: visible;
+}
+.sidebar-btn:last-child { border-bottom: none; }
+
+.svg-container {
+  position: relative;
+  width: 98px; height: 170px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.svg-label {
+  position: absolute;
+  left: 0; top: 0;
+  color: #fff;
+  font-size: 38px;
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  text-align: right;
+  letter-spacing: 2px;
+  width: 56px;
+  padding-left: 20px;
+  line-height: 1;
+  z-index: 2;
+  /* overflow visible일 때 글자가 밑으로 길게 보임 */
+}
+
+.sidebar-label-inactive {
+  color: #bdb7af;
+  font-size: 38px; font-weight: 700;
+  writing-mode: vertical-rl;
+  letter-spacing: 2px;
+  text-align: right;
+  width: 56px;
+  padding-left: 20px;
+  line-height: 1;
+}
+
+.sidebar-btn.active { background: transparent; z-index: 2; }

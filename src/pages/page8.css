@@ -1,0 +1,227 @@
+/* ===============================
+   외부 래퍼: 비율 및 높이 고정
+=============================== */
+.faq-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #f9f8f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 60px;
+  height: calc(100vh - 120px);
+  max-height: 960px;
+  overflow: hidden;
+}
+.faq-lefttxt{
+  font-size: 40px !important;
+ padding-left: 100px !important;
+}
+.faqbtn{
+ 
+  padding: 12px 24px;
+  font-size: 18px;
+  color: #fff;
+  background-color: #40A39A;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+@media (max-height: 950px){
+.faq-in{
+  margin-top: -10px;
+  font-size: 10px;
+}
+.faq-iq{
+  font-size: 12px;
+}
+.faq-ia{
+  font-size: 12px;
+  }
+.faq-img{
+height: 350px !important;
+}.faq-right{
+  margin-top: 0px !important;
+}
+}
+/* ===============================
+   내부 컨테이너 (스크롤 허용)
+=============================== */
+.faq-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   상단 (이미지 + FAQ)
+=============================== */
+.faq-container {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  width: 100%;
+  height: auto;
+  flex-grow: 1;
+  align-items: stretch; /* ← 왼쪽 이미지 영역 고정 */
+  overflow: hidden;
+}
+
+/* 왼쪽 영역 */
+.faq-left {
+  position: relative;
+  background: #f2f2f2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  border-right: 1px solid #ddd;
+  width: 100%;
+}
+
+.faq-left img {
+  width: 100%;
+  height: 50vh;
+  object-fit: cover;
+}
+
+
+/* ===============================
+   FAQ 질문 리스트
+=============================== */
+.faq-right {
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+margin-top: 40px; margin-left: 40px;
+  gap: 12px;
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+
+.faq-item {
+  border: 1.5px solid #f36c21;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+
+.faq-question {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(10px, 1.5vw, 16px) clamp(12px, 2vw, 20px);
+  font-size: clamp(0.9rem, 1vw, 1.05rem);
+  color: #222;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  overflow-x: hidden !important;
+  white-space: normal;
+}
+
+.faq-answer {
+  background: #f36c21;
+  color: #fff;
+  padding: clamp(12px, 1.8vw, 20px);
+  font-size: clamp(0.9rem, 1vw, 1.05rem);
+  line-height: 1.6;
+
+  /* 🔥 자동 줄바꿈 + 오버플로우 방지 */
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-x: hidden !important;
+}
+
+.faq-divider {
+  width: 100%;
+  height: 30px;
+  background: #f36c21;
+  flex-shrink: 0;
+}
+
+
+
+.faq-info {
+  background: #f9f8f6;
+  color: #222;
+  font-size: clamp(0.8rem, 0.9vw, 1rem);
+  line-height: 1.8;
+  padding: 20px 8%;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   📱 모바일 (750px 이하)
+=============================== */
+@media (max-width: 750px){
+
+  .faq-frame {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    overflow: visible !important;
+  }
+
+  .faq-wrapper {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .faq-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .faq-left {
+    display: none !important;
+  }
+
+  .faq-right {
+    width: 100% !important;
+    max-width: 480px !important;
+    margin: 0 auto !important;
+    padding: 10px 0 !important;
+    align-items: center !important;
+  }
+
+  .faq-item {
+    width: 100% !important;
+    max-width: 480px !important;
+  }
+
+  .faq-question {
+    padding: 14px !important;
+    font-size: 0.95rem !important;
+  }
+
+  .faq-answer {
+    padding: 14px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .faq-divider {
+    height: 24px;
+  }
+
+  .faq-info {
+    width: 100%;
+    padding: 20px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+}

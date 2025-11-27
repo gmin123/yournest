@@ -1,0 +1,262 @@
+
+/* ===========================
+   전체 구조
+=========================== */
+.contact-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #f9f8f6;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+}
+
+/* ===========================
+   Hero 영역 (상단)
+=========================== */
+.contact-hero {
+  position: relative;
+  width: 100%;
+  height: 45vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-title {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.back-btn {
+  position: absolute;
+  left: 3%;
+  top: 5%;
+  background: #ff7a00;
+  color: white;
+  border: none;
+  font-size: 1rem;
+  padding: 0.7em 1.3em;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.back-btn:hover {
+  background: #e96c00;
+}
+
+/* ===========================
+   메인 콘텐츠
+=========================== */
+.contact-content {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3%;
+  padding: 5% 8%;
+  align-items: start;
+}
+
+/* ===========================
+   왼쪽 폼
+=========================== */
+.contact-form {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  padding: 3rem 3.5rem;
+}
+
+.contact-form h2 {
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin-bottom: 0.6em;
+  color: #222;
+}
+
+.contact-form p {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 2.2em;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4em;
+}
+
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+  color: #333;
+}
+
+.contact-form input,
+.contact-form textarea {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.9em;
+  font-size: 1rem;
+  margin-top: 0.4em;
+  transition: border-color 0.2s;
+  resize: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #ff7a00;
+  outline: none;
+}
+
+.file-list {
+  font-size: 0.9rem;
+  color: #555;
+  background: #f7f7f7;
+  padding: 0.6em 1em;
+  border-radius: 6px;
+  border: 1px solid #eee;
+  list-style: none;
+}
+
+.submit-btn {
+  background-color: #ff7a00;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 1em;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 0.8em;
+}
+
+
+.error-text {
+  color: #d33;
+  font-size: 0.85rem;
+  margin-top: 0.4em;
+}
+
+.success-msg {
+  color: #007a4d;
+  font-weight: 600;
+  background: #e7fff3;
+  border-radius: 6px;
+  padding: 1em;
+  text-align: center;
+}
+
+/* ===========================
+   오른쪽 지도 & 정보
+=========================== */
+.contact-info {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.map-box {
+  flex: 0.7;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+}
+
+.contmpas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info-box {
+  flex: 0.3;
+  background:#40A39A;
+  color: white;
+  padding: 1.8rem 2rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.info-box strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2em;
+}
+
+.info-box p {
+  margin-bottom: 1em;
+}
+
+/* ===========================
+   반응형
+=========================== */
+@media (max-width: 1000px) {
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 8% 6%;
+  }
+
+  .contact-form {
+    padding: 2rem;
+  }
+
+  .info-box {
+    font-size: 0.95rem;
+    padding: 1.5rem;
+  }
+}
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F6F4F2;
+  height: 60px;border-bottom: 1px solid #B3ABA2;
+  position: fixed;
+  width: 100vw;
+  z-index: 99999;
+}
+.top-left-item {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    background-color:#E3DCD4; 
+    fill: #E3DCD4;
+    border-radius: 50%  ;
+margin-left: 30px;
+}
+.top-left {
+    flex: 1;
+
+    flex-shrink: 0;
+
+}       
+.top-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.top-right {
+    flex: 1;
+}       
+.top-center-item {
+    margin-right: 20px;
+    color: #B3ABA2;
+text-align: center;
+font-family: Montserrat;
+font-size: 13px;
+font-style: normal;
+font-weight: 700;
+
+letter-spacing: 1.3px;
+}

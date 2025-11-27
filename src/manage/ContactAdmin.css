@@ -1,0 +1,190 @@
+.contact-admin {
+  padding: 40px;
+  font-family: "Pretendard", sans-serif;
+  background-color: #faf9f6;
+  min-height: 100vh;
+}
+
+/* 헤더 */
+.admin-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.admin-header h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.search-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.search-bar select {
+  padding: 9px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background-color: #fff;
+}
+
+.delete-btn {
+  background: #e76f51;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+.delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.delete-btn:hover:enabled {
+  background: #d65a3d;
+}
+
+/* 테이블 */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+}
+
+.admin-table th {
+  background: #2ea39a;
+  color: #fff;
+  font-weight: 500;
+  text-align: left;
+}
+
+.table-row:hover {
+  background-color: #f0fdfa;
+  cursor: pointer;
+}
+
+.message-cell {
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 파일 링크 */
+.file-link {
+  color: #2ea39a;
+  text-decoration: underline;
+}
+
+/* 페이지네이션 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pagination button {
+  background: #2ea39a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ✅ 모달 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 10px;
+  max-width: 800px;
+  width: 90%;
+  padding: 32px 40px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+  max-height: 80vh;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  color: #2ea39a;
+}
+
+.modal-content p {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.6;
+  margin: 8px 0;
+  word-break: break-word;
+}
+
+.download-btn {
+  background: none;
+  border: none;
+  color: #2ea39a;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.download-btn:hover {
+  color: #248b84;
+}
+
+.close-btn {
+  margin-top: 24px;
+  background: #2ea39a;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.close-btn:hover {
+  background: #248b84;
+}

@@ -1,0 +1,50 @@
+/* ============================
+   1. 폰트 임포트
+============================ */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../font/Montserrat-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'SUIT';
+  src: url('../font/SUIT-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+
+/* ============================
+   3. 폰트 적용
+============================ */
+
+/* ✅ 모든 제목 태그에 Montserrat 적용 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 00;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* ✅ div, p에는 SUIT 폰트 적용 */
+div, p {
+  font-family: 'SUIT', 'Pretendard', 'Noto Sans KR', sans-serif;
+  font-weight: 200;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+/* ============================
+   4. 기타 요소 (선택사항)
+============================ */
+button, input, textarea, span {
+  font-family: 'SUIT', 'Pretendard', 'Noto Sans KR', sans-serif;
+  font-weight: 500;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}

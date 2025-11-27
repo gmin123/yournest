@@ -1,0 +1,82 @@
+/* ===============================
+   PG6 전체 컨테이너
+=============================== */
+.pg6-wrapper {
+  width: 100%;
+  height: clamp(600px, 100vh, 980px); /* 반응형 + 최대 980px */
+  background: #F6F4F2;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column; /* 세로로 쌓기 */
+  overflow: hidden;
+  margin-top: 60px;
+}
+
+/* ===============================
+   텍스트 영역
+=============================== */
+.pg6-title {
+  font-size: clamp(28px, 4vw, 60px);
+  font-weight: 300;
+
+  border-top: 1px solid #cfcfcf;
+  border-bottom: 1px solid #cfcfcf;
+
+  padding: 20px 0;
+  background: #F6F4F2;
+
+  z-index: 5;
+}
+
+.pg6-desc {
+  margin-top: clamp(20px, 6vh, 80px); /* 화면 높이에 따라 부드럽게 아래로 */
+  margin-bottom: 20px;
+
+  font-size: clamp(14px, 1.2vw, 17px);
+  color: #555;
+  line-height: 1.7;
+
+  text-align: center;   /* ← 가운데 정렬 */
+  z-index: 5;
+}
+
+
+/* ===============================
+   슬라이더 영역
+=============================== */
+.pg6-slider-area {
+  position: relative;
+  z-index: 10;
+margin-bottom: 60px;
+  flex: 1; /* 남는 공간 자동 채움 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===============================
+   초록색 바닥 — 맨 아래 고정
+=============================== */
+.pg6-slider-bg {
+  width: 100%;
+  height: clamp(120px, 40vh, 360px); /* 반응형 높이 */
+
+  background: #3FA69A;
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  z-index: 1;
+}
+
+/* ===============================
+   모바일 750 이하에서는 숨김
+=============================== */
+@media (max-width: 750px) {
+  .pg6-wrapper {
+    display: none !important;
+  }
+}

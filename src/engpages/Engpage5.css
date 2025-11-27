@@ -1,0 +1,193 @@
+/* ===============================
+   Page5 전체 섹션 — 반응형 + 고정 규칙
+=============================== */
+.pg5-section {
+  height: calc(100vh - 60px);
+  max-height: 980px;
+  min-height: 600px;
+
+  display: flex;
+  width: 100%;
+
+  overflow-y: auto;     /* 🔥 핵심 변경 */
+  overflow-x: hidden;   /* 가로는 hidden 유지 */
+
+  background: #fff;
+  margin-top: 60px;
+}
+
+
+/* ===============================
+   2. 좌측 텍스트 영역
+=============================== */
+.pg5-left {
+  width: 55%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.pg5-box {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* ===============================
+   상단 타이틀 박스
+=============================== */
+.pg5-top {
+  padding: 2rem 0;
+  flex-shrink: 0;
+  border-right: 1px solid #B3ABA2;
+  border-bottom: 1px solid #B3ABA2;
+  border-left: 1px solid #B3ABA2;
+  background: #F6F4F2;
+  height: clamp(100px, 3vh, 200px) !important;
+}
+
+.pg5-title {
+  padding-left: 100px;
+  margin: 0;
+  font-size: clamp(20px, 5vh, 30px) !important;
+  font-weight: 300;
+  color: #1a1a1a;
+}
+
+/* ===============================
+   middle 영역 (본문)
+=============================== */
+.pg5-middle {
+  flex: 1;
+  padding: 2rem 0;
+height: clamp(20px, 1vh, 48px) !important;
+
+  border-right: 1px solid #B3ABA2;
+  border-bottom: 1px solid #B3ABA2;
+  border-left: 1px solid #B3ABA2;
+  background: #F6F4F2;
+
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.pg5-description {
+
+  font-size: 1vw;
+  line-height: 1.8;
+  padding-left: 100px;
+  max-width: 600px;
+  color: #444;
+  word-break: keep-all;
+}
+
+.pg5-list {
+  margin-top: 1rem;
+  margin-left: 120px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #444;
+}
+
+/* ===============================
+   하단 박스 (항상 맨 아래)
+=============================== */
+.pg5-bottom {
+  flex-shrink: 1;          /* 🔥 줄어들 수 있게 허용 */
+  height: clamp(50px, 12vh, 120px); 
+  /* 
+     최소 50px  
+     기본 화면의 12vh 비율  
+     최대 120px
+  */
+  width: 100%;
+padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+margin-bottom: 40px;
+  background: #62b6ac;
+}
+
+.pg5-subtitle {
+  font-size: clamp(16px, 9vh, 62px);
+  font-weight: 400;
+  margin: 0;
+  color: #2c2c2c;
+}
+/* ===============================
+   6. 오른쪽 이미지
+=============================== */
+.pg5-right {
+  width: 45%;
+  height: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pg5-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* 🔥 이미지 비율 자동 유지 */
+}
+
+/* ===========================================
+   📱 750px 이하 모바일 레이아웃
+=========================================== */
+@media (max-width: 750px) {
+  .pg5-section {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .pg5-right {
+    display: none;
+  }
+
+  .pg5-left {
+    width: 100%;
+    height: auto !important;
+  }
+
+  .pg5-top {
+    padding: 0.6rem 1rem !important;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid #B3ABA2;
+  }
+
+  .pg5-title {
+    font-size: 9vw;
+    padding-left: 0;
+  }
+
+  .pg5-middle {
+    padding: 1rem !important;
+    border: none !important;
+  }
+
+  .pg5-description {
+    font-size: 0.85rem !important;
+    padding-left: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .pg5-list {
+    margin-left: 1rem !important;
+    padding-left: 1rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  .pg5-bottom {
+    padding: 1rem 0 !important;
+  }
+
+  .pg5-subtitle {
+    font-size: 7vw !important;
+  }
+}

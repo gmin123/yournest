@@ -1,0 +1,139 @@
+/* ===============================
+   1. 전체 레이아웃
+=============================== */
+.page-container {
+  background: #f5f4f1;
+  height: 100vh;
+  position: relative;
+  width: 100vw;
+  max-width: 2000px;
+  margin: 0 auto;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ===============================
+   2. 콘텐츠 (가로 스크롤 영역)
+=============================== */
+.scroll-wrapper {
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 100vh;
+  width: 100vw;
+  scrollbar-width: none;
+}
+
+.scroll-wrapper::-webkit-scrollbar {
+  display: none; /* ✅ 스크롤바 숨김 */
+}
+
+.content-box {
+  display: inline-block;
+  width: 1920px !important;
+  height: 10;
+  background: white;
+  vertical-align: top;
+}
+
+.content-box-image {
+  width: 1920px !important;
+  height: 100%;
+  padding: 0;
+  object-fit: contain; 
+}
+
+/* 이미지 페이지 */
+.page1img,
+.page5img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080; /* ✅ 비율 고정 */
+  overflow: hidden;
+  max-height: 960px; height: calc(100vh - 120px);
+  margin-top: 60px;
+}
+
+/* ===============================
+   3. 하단 고정 바 (homebarbox)
+=============================== */
+.homebarbox {
+  position: fixed;
+  bottom: 0;
+  left: 60px;
+  width: 100%;
+  height: 60px; /* ✅ 바닥 영역 높이 */
+  background: #f6f4f2; /* ✅ 밝은 베이지 배경 */
+  border-top: 1px solid #b3aba2; /* ✅ 위쪽 테두리 */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* ✅ 진행바는 왼쪽부터 시작 */
+  z-index: 100;
+  box-sizing: border-box;
+  padding: 0 5%; /* ✅ 좌우 여백 */
+}
+
+/* ===============================
+   4. 진행바 트랙 (moving-bar-track)
+=============================== */
+.moving-bar-track {
+  position: absolute;
+  bottom: 24px; /* ✅ homebarbox 안에서 위치 */
+  height: 12px;
+  background: #f8f6f3;
+  border-radius: 12px;
+  border: 1px solid #cfc7bf; /* ✅ 트랙 외곽선 */
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: left 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* ✅ 부드러운 이동 */
+  z-index: 101;
+}
+
+/* ===============================
+   5. 진행 thumb (moving-bar-thumb)
+=============================== */
+.moving-bar-thumb {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #d9d1c8, #e9e3dc);
+  border-radius: 12px;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ===============================
+   6. 반응형 대응
+=============================== */
+@media (max-width: 1024px) {
+  .homebarbox {
+    height: 50px;
+    padding: 0 4%;
+  }
+
+  .moving-bar-track {
+    bottom: 18px;
+    height: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .homebarbox {
+    height: 45px;
+    padding: 0 3%;
+  }
+
+  .moving-bar-track {
+    bottom: 16px;
+    height: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .homebarbox {
+    height: 40px;
+    padding: 0 3%;
+  }
+
+  .moving-bar-track {
+    bottom: 14px;
+    height: 8px;
+  }
+}
